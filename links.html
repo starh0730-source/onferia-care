@@ -2,303 +2,316 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>온페리아 · 별원장 공식 링크 허브</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>별원장 · 온페리아</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Hahmlet:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F8F5EF;
-      --surface: #FFFDFA;
-      --soft: #F1ECE2;
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --green: #193529;
+      --green-soft: #244939;
+      --gold: #C4A974;
       --ink: #1F2421;
-      --muted: #66635B;
-      --green: #1C3B31;
-      --green-soft: #E5ECE8;
-      --gold: #9D8359;
-      --gold-soft: #F4EFE4;
-      --line: rgba(31, 36, 33, 0.11);
+      --muted: #6C706B;
+      --line: rgba(25, 53, 41, 0.10);
+      --shadow: 0 12px 30px rgba(25, 53, 41, 0.06);
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      margin: 0; padding: 0;
-      background: var(--bg); color: var(--ink);
+      background: var(--bg);
+      color: var(--ink);
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 14.5px; line-height: 1.55; word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 28px 18px 44px;
     }
     .wrap {
-      max-width: 540px; margin: 0 auto;
-      padding: 36px 16px calc(60px + env(safe-area-inset-bottom));
+      width: 100%;
+      max-width: 440px;
     }
-    .top { text-align: center; margin-bottom: 22px; }
-    .logo {
-      font-family: "Bodoni Moda", serif; font-size: 20px;
-      letter-spacing: 0.3em; color: var(--green); font-weight: 600; margin-bottom: 8px;
+    /* Header */
+    .hero {
+      text-align: center;
+      padding: 10px 6px 26px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--green);
+      background: rgba(196, 169, 116, 0.18);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      font-weight: 600;
     }
     .title {
-      font-family: "Hahmlet", serif; font-size: 22px; font-weight: 600; margin: 0 0 6px;
+      font-family: "Hahmlet", serif;
+      font-size: 27px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--green);
+      line-height: 1.3;
     }
-    .sub { font-size: 13.2px; color: var(--muted); margin: 0; }
+    .sub {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
 
-    .sec-label {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
-      color: var(--gold); margin: 22px 4px 8px;
+    /* 3 Primary Hero Cards */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
-    .link-card {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 14px; padding: 13px 16px; margin-bottom: 8px;
-      text-decoration: none; color: var(--ink);
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .link-card:active { transform: scale(0.985); }
-    .link-card.primary {
-      background: var(--green); border-color: var(--green); color: #fff;
+    .card:active {
+      transform: scale(0.985);
     }
-    .link-card.holiday {
-      background: #FFFBF2; border-color: rgba(157, 131, 89, 0.45);
+    .card.primary {
+      background: var(--green);
+      color: #FAF7F2;
+      border-color: var(--green);
     }
-    .lc-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .lc-title { font-weight: 700; font-size: 14.5px; }
-    .lc-desc { font-size: 12.2px; color: var(--muted); }
-    .lc-price { font-size: 12.5px; font-weight: 700; color: var(--green); }
-    .lc-sale { font-size: 11.5px; color: var(--gold); font-weight: 700; margin-right: 4px; }
-    .link-card.primary .lc-desc { color: rgba(255, 255, 255, 0.82); }
-    .lc-arrow { font-size: 15px; color: var(--gold); font-weight: 700; flex-shrink: 0; }
-    .link-card.primary .lc-arrow { color: #E4D4B5; }
+    .card.primary .meta { color: rgba(250, 247, 242, 0.78); }
+    .card.primary .eyebrow { color: var(--gold); }
+    .card.primary .arrow {
+      background: rgba(250, 247, 242, 0.14);
+      color: #FAF7F2;
+    }
+    .thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #F3EEE5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .thumb.icon {
+      font-size: 28px;
+      background: rgba(25, 53, 41, 0.06);
+    }
+    .card.primary .thumb {
+      background: #F7F2E9;
+      padding: 4px;
+    }
+    .card.primary .thumb img {
+      object-fit: contain;
+    }
+    .body {
+      flex: 1;
+      min-width: 0;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .label {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .meta {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(25, 53, 41, 0.06);
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
 
-    details.grp {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 14px; margin-bottom: 9px; overflow: hidden;
+    /* Quick Guides 2-col row */
+    .section-title {
+      margin: 26px 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.06em;
     }
-    details.grp summary {
-      padding: 13px 16px; font-weight: 700; font-size: 14.2px;
-      color: var(--green); cursor: pointer; list-style: none;
-      display: flex; justify-content: space-between; align-items: center;
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
-    details.grp summary::-webkit-details-marker { display: none; }
-    details.grp summary::after { content: "+"; color: var(--gold); font-size: 16px; font-weight: 700; }
-    details.grp[open] summary::after { content: "−"; }
-    .grp-body { padding: 0 10px 10px; border-top: 1px solid var(--line); }
-    .item-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 6px; border-bottom: 1px solid rgba(31,36,33,0.06);
-      text-decoration: none; color: var(--ink);
+    .mini {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(25, 53, 41, 0.04);
     }
-    .item-row:last-child { border-bottom: none; }
-    .item-name { font-size: 13.5px; font-weight: 600; }
-    .item-sub { font-size: 11.8px; color: var(--muted); }
-    .item-price { font-size: 12.6px; font-weight: 700; color: var(--green); white-space: nowrap; text-align: right; }
+    .mini-img {
+      width: 100%;
+      height: 92px;
+      border-radius: 12px;
+      background: #F4EFE6;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+    .mini-img img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .mini-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--green);
+      letter-spacing: -0.01em;
+    }
+    .mini-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: -4px;
+    }
 
-    .bio {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 14px; padding: 14px 16px; font-size: 12.8px; color: var(--ink);
+    /* Minimal footer row */
+    .links-row {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
     }
-    .bio p { margin: 0 0 8px; font-weight: 700; color: var(--green); font-size: 13.6px; }
-    .bio ul { margin: 0; padding-left: 16px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
-
+    .links-row a {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(108, 112, 107, 0.25);
+      padding-bottom: 2px;
+    }
     .foot {
-      text-align: center; margin-top: 28px; font-size: 12px; color: var(--muted); line-height: 1.7;
+      margin-top: 24px;
+      text-align: center;
+      font-size: 11px;
+      color: #9A9E98;
+      letter-spacing: 0.04em;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top">
-      <div class="logo">ONFERIA</div>
-      <h1 class="title">온페리아 · 별원장 링크 허브</h1>
-      <p class="sub">온·오프라인 임상 2만 건 기반 · 문제성 피부 &amp; 홈케어 코칭</p>
-    </div>
+  <main class="wrap">
+    <header class="hero">
+      <div class="badge">11년차 대표 원장 · 별원장</div>
+      <h1 class="title">집에서도 완성하는<br />전문 에스테틱의 결과</h1>
+      <p class="sub">경기 안양 평촌 · 문제성 피부 1:1 관리 &amp; 맞춤 홈케어</p>
+    </header>
 
-    <div class="sec-label">BOOKING &amp; GUIDES</div>
-    <a class="link-card primary" href="https://pf.kakao.com/_cYUAxj/chat" target="_blank" rel="noopener">
-      <div class="lc-main">
-        <span class="lc-title">카카오채널 1:1 홈케어 상담 · 문의</span>
-        <span class="lc-desc">피부 고민 · 예약 변경 · 맞춤 루틴 코칭</span>
-      </div>
-      <span class="lc-arrow">→</span>
-    </a>
-    <a class="link-card" href="https://starh0730-source.github.io/onferia/" target="_blank" rel="noopener">
-      <div class="lc-main">
-        <span class="lc-title">온페리아 브랜드 홈</span>
-        <span class="lc-desc">진단 원칙 · 임상 기록 · 별원장 소개</span>
-      </div>
-      <span class="lc-arrow">→</span>
-    </a>
-    <a class="link-card" href="https://starh0730-source.github.io/onferia-guide/" target="_blank" rel="noopener">
-      <div class="lc-main">
-        <span class="lc-title">예약 확정 &amp; 첫 방문 안내</span>
-        <span class="lc-desc">소요 시간 · 변경/노쇼 규정 · 무료 주차</span>
-      </div>
-      <span class="lc-arrow">→</span>
-    </a>
-    <a class="link-card" href="https://form.naver.com/response/GlxfMDd8j5" target="_blank" rel="noopener">
-      <div class="lc-main">
-        <span class="lc-title">방문 전 사전 상담 설문</span>
-        <span class="lc-desc">네이버폼으로 1분 만에 작성하기</span>
-      </div>
-      <span class="lc-arrow">→</span>
-    </a>
-    <a class="link-card" href="https://starh0730-source.github.io/onferia-care/foundation-free.html" target="_blank" rel="noopener">
-      <div class="lc-main">
-        <span class="lc-title">파데프리 사용 가이드</span>
-        <span class="lc-desc">코티드밤 · 파이널밤 · 망카로션 · 피니쉬로션</span>
-      </div>
-      <span class="lc-arrow">→</span>
-    </a>
-    <a class="link-card" href="https://starh0730-source.github.io/onferia-care/superjection-home.html" target="_blank" rel="noopener">
-      <div class="lc-main">
-        <span class="lc-title">슈젝홈 홈케어 가이드</span>
-        <span class="lc-desc">강도·횟수 · 순서 · 주의사항 · 회복 타임라인</span>
-      </div>
-      <span class="lc-arrow">→</span>
-    </a>
+    <section class="cards" aria-label="핵심 메뉴">
+      <!-- 1. 이번 달 프로모션 -->
+      <a class="card primary" href="https://link.inpock.co.kr/starskin9" target="_blank" rel="noopener">
+        <div class="thumb">
+          <img src="img/viban_lotion.png" alt="비반콴트망카 로션" />
+        </div>
+        <div class="body">
+          <div class="eyebrow">DECEMBER · OPEN</div>
+          <div class="label">이번 달 프로모션</div>
+          <div class="meta">망카 60mL(12/30 오픈) · 홀리데이 세트 · 할인링크</div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
 
-    <div class="sec-label">12월 한정 · HOLIDAY EDITION</div>
-    <a class="link-card holiday" href="https://www.pharme.com/shop/PM74896B0F/product/G257591690" target="_blank" rel="noopener">
-      <div class="lc-main">
-        <span class="lc-title">슈퍼젝션 홈 4주 + 파데프리 B 세트</span>
-        <span class="lc-price">515,800원</span>
-      </div>
-      <span class="lc-arrow">→</span>
-    </a>
-    <a class="link-card holiday" href="https://link.pharme.com/share-goods?shopId=PM74896B0F&gid=G257592027" target="_blank" rel="noopener">
-      <div class="lc-main">
-        <span class="lc-title">홀리데이 A · 망카 트래블 증정</span>
-        <span class="lc-desc">증정 포함 구성가 474,000원</span>
-        <span class="lc-price"><span class="lc-sale">52%</span>226,950원</span>
-      </div>
-      <span class="lc-arrow">→</span>
-    </a>
-    <a class="link-card holiday" href="https://www.pharme.com/shop/PM74896B0F/product/G257589581" target="_blank" rel="noopener">
-      <div class="lc-main">
-        <span class="lc-title">홀리데이 B (추천) · 망카 트래블·피니쉬·쿠션 케이스</span>
-        <span class="lc-desc">증정 포함 구성가 726,000원</span>
-        <span class="lc-price"><span class="lc-sale">62%</span>276,800원</span>
-      </div>
-      <span class="lc-arrow">→</span>
-    </a>
-    <a class="link-card holiday" href="https://www.pharme.com/shop/PM74896B0F/product/G257589585" target="_blank" rel="noopener">
-      <div class="lc-main">
-        <span class="lc-title">홀리데이 C · 어댑터 랩킷 3종 증정</span>
-        <span class="lc-desc">증정 포함 구성가 324,000원</span>
-        <span class="lc-price"><span class="lc-sale">45%</span>179,100원</span>
-      </div>
-      <span class="lc-arrow">→</span>
-    </a>
-    <a class="link-card" href="https://www.pharme.com/shop/PM74896B0F/product/G257589588" target="_blank" rel="noopener">
-      <div class="lc-main">
-        <span class="lc-title">한정판 대왕 망카로션</span>
-        <span class="lc-desc">파메스테틱 전용 링크</span>
-      </div>
-      <span class="lc-arrow">→</span>
-    </a>
+      <!-- 2. 맞춤 홈케어 상담 / 카톡 -->
+      <a class="card" href="https://pf.kakao.com/_cYUAxj/chat" target="_blank" rel="noopener">
+        <div class="thumb icon">💬</div>
+        <div class="body">
+          <div class="eyebrow">1:1 COACHING</div>
+          <div class="label">맞춤 홈케어 상담</div>
+          <div class="meta">내 피부에 맞는 순서·제품 조합 카톡 문의</div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
 
-    <div class="sec-label">CURATED SETS &amp; KITS</div>
-    <details class="grp">
-      <summary>슈퍼젝션 홈 구성 (6종)</summary>
-      <div class="grp-body">
-        <a class="item-row" href="https://link.pharme.com/share-goods?shopId=PM74896B0F&gid=G257591240" target="_blank" rel="noopener"><div><div class="item-name">슈퍼젝션 홈 (전문가용 어플리케이터 2개)</div><div class="item-sub">홈슈젝 4주분 + 액티브 재생크림 + 니들 2개</div></div><div class="item-price">219,000원</div></a>
-        <a class="item-row" href="https://link.pharme.com/view-shop?shopId=PM74896B0F%2Fproduct%2FG257588334%2FSHR" target="_blank" rel="noopener"><div><div class="item-name">홈슈젝 4주분</div><div class="item-sub">정가 410,000원 · 42%</div></div><div class="item-price">239,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257578852" target="_blank" rel="noopener"><div><div class="item-name">홈슈젝 8주분</div><div class="item-sub">정가 820,000원 · 42%</div></div><div class="item-price">478,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257578861" target="_blank" rel="noopener"><div><div class="item-name">홈슈젝 깐달걀 조합</div><div class="item-sub">정가 629,000원 · 38%</div></div><div class="item-price">387,000원</div></a>
-        <a class="item-row" href="https://link.pharme.com/share-goods?shopId=PM74896B0F&gid=G257591282" target="_blank" rel="noopener"><div><div class="item-name">홈슈젝 + 물광팩 조합</div><div class="item-sub">정가 965,000원 · 49%</div></div><div class="item-price">494,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257585450" target="_blank" rel="noopener"><div><div class="item-name">홈슈젝 히어로</div><div class="item-sub">정가 1,084,000원 · 51%</div></div><div class="item-price">529,700원</div></a>
-      </div>
-    </details>
+      <!-- 3. 1:1 피부 관리 예약 -->
+      <a class="card" href="https://map.naver.com/p/entry/place/1735662106" target="_blank" rel="noopener">
+        <div class="thumb icon">📅</div>
+        <div class="body">
+          <div class="eyebrow">NAVER BOOKING</div>
+          <div class="label">1:1 피부 관리 예약</div>
+          <div class="meta">평촌역 인근 · 네이버 예약 바로가기</div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+    </section>
 
-    <details class="grp">
-      <summary>데일리 홈케어 조합 (5종)</summary>
-      <div class="grp-body">
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257581956/SHR?_storeWebViewParent=9b71b0d2-11e5-411e-9aa0-ff2c97a72b84" target="_blank" rel="noopener"><div><div class="item-name">탱탱볼 레시피</div><div class="item-sub">정가 566,000원 · 53%</div></div><div class="item-price">264,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257580211/SHR?_storeWebViewParent=9b71b0d2-11e5-411e-9aa0-ff2c97a72b84" target="_blank" rel="noopener"><div><div class="item-name">늙기싫다 조합</div><div class="item-sub">정가 599,000원 · 51%</div></div><div class="item-price">293,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257581958/SHR?_storeWebViewParent=9b71b0d2-11e5-411e-9aa0-ff2c97a72b84" target="_blank" rel="noopener"><div><div class="item-name">파데프리 커버세트</div><div class="item-sub">정가 329,000원 · 39%</div></div><div class="item-price">201,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257581920/SHR?_storeWebViewParent=9b71b0d2-11e5-411e-9aa0-ff2c97a72b84" target="_blank" rel="noopener"><div><div class="item-name">파데프리 톤업세트</div><div class="item-sub">정가 174,000원 · 30%</div></div><div class="item-price">122,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257581774/SHR?_storeWebViewParent=9b71b0d2-11e5-411e-9aa0-ff2c97a72b84" target="_blank" rel="noopener"><div><div class="item-name">물광 파데프리</div><div class="item-sub">정가 398,000원 · 35%</div></div><div class="item-price">260,000원</div></a>
-      </div>
-    </details>
+    <div class="section-title">사용 가이드 바로보기</div>
+    <section class="grid" aria-label="사용 가이드">
+      <a class="mini" href="foundation-free.html">
+        <div class="mini-img">
+          <img src="img/foundation_free.png" alt="파데프리 가이드" />
+        </div>
+        <div class="mini-title">파데프리 가이드</div>
+        <div class="mini-sub">바르는 순서 · 밀착 팁</div>
+      </a>
+      <a class="mini" href="superjection-home.html">
+        <div class="mini-img">
+          <img src="img/superjection-levels.png" alt="슈퍼젝션 홈 가이드" />
+        </div>
+        <div class="mini-title">슈젝홈 가이드</div>
+        <div class="mini-sub">단계 · 주의사항 · FAQ</div>
+      </a>
+    </section>
 
-    <details class="grp">
-      <summary>목적별 입문 · 집중 키트 (11종)</summary>
-      <div class="grp-body">
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257581778" target="_blank" rel="noopener"><div class="item-name">비기너 입문 키트</div><div class="item-price">234,600원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257589699" target="_blank" rel="noopener"><div class="item-name">릴렉싱 키트</div><div class="item-price">349,200원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257589698" target="_blank" rel="noopener"><div class="item-name">웰컴 키트</div><div class="item-price">217,800원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257589697" target="_blank" rel="noopener"><div class="item-name">시그니처 키트</div><div class="item-price">479,400원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257589695" target="_blank" rel="noopener"><div class="item-name">헬스 키트</div><div class="item-price">286,450원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257589693" target="_blank" rel="noopener"><div class="item-name">히어로 키트</div><div class="item-price">290,700원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257589700" target="_blank" rel="noopener"><div class="item-name">모공팩 조합 (망카로션+루티너)</div><div class="item-price">108,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257585447" target="_blank" rel="noopener"><div class="item-name">늙기싫고 뜨기싫다</div><div class="item-price">369,700원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257579910" target="_blank" rel="noopener"><div class="item-name">쳐지기싫다 조합</div><div class="item-price">264,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257579928" target="_blank" rel="noopener"><div class="item-name">안티다크 키트</div><div class="item-price">189,900원</div></a>
-      </div>
-    </details>
+    <nav class="links-row" aria-label="추가 채널">
+      <a href="https://blog.naver.com/onferia" target="_blank" rel="noopener">네이버 블로그</a>
+      <a href="https://starh0730-source.github.io/onferia-guide/" target="_blank" rel="noopener">첫 방문 안내</a>
+      <a href="https://starh0730-source.github.io/onferia/" target="_blank" rel="noopener">브랜드 소개</a>
+    </nav>
 
-    <details class="grp">
-      <summary>DIY 꿀템 공유 (3종)</summary>
-      <div class="grp-body">
-        <a class="item-row" href="https://link.coupang.com/a/b8bPKF" target="_blank" rel="noopener"><div class="item-name">흡수율 극대화 마스크 비닐팩</div><div class="item-price">→</div></a>
-        <a class="item-row" href="https://naver.me/5vcpFm2v" target="_blank" rel="noopener"><div class="item-name">늙기싫다 뜨기싫다 DIY 진공펌프용기</div><div class="item-price">→</div></a>
-        <a class="item-row" href="https://link.coupang.com/a/cHcIXF" target="_blank" rel="noopener"><div class="item-name">파데프리 쿠션 튼튼ver</div><div class="item-price">→</div></a>
-      </div>
-    </details>
-
-    <details class="grp">
-      <summary>단품 할인링크 (코나피딜 · 비반콴트망카 · 악센다 · 민타비 · 슈퍼젝션)</summary>
-      <div class="grp-body">
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257575077" target="_blank" rel="noopener"><div class="item-name">코나피딜 세멘잘라이트</div><div class="item-price">220,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257575072" target="_blank" rel="noopener"><div class="item-name">코나피딜 세멘시트 가방</div><div class="item-price">99,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257575060" target="_blank" rel="noopener"><div class="item-name">코나피딜 카멘시트</div><div class="item-price">49,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257575074" target="_blank" rel="noopener"><div class="item-name">코나피딜 파이널밤</div><div class="item-price">79,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257575075" target="_blank" rel="noopener"><div class="item-name">코나피딜 피니쉬 로션</div><div class="item-price">49,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257575056" target="_blank" rel="noopener"><div class="item-name">코나피딜 이에스1 에센셜</div><div class="item-price">59,400원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257575055" target="_blank" rel="noopener"><div class="item-name">코나피딜 이에이치1 에센셜</div><div class="item-price">57,800원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257575062" target="_blank" rel="noopener"><div class="item-name">비반콴트망카 로션</div><div class="item-price">73,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257575052" target="_blank" rel="noopener"><div class="item-name">비반콴트망카 로션 (트래블)</div><div class="item-price">49,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257575049" target="_blank" rel="noopener"><div class="item-name">비반콴트망카 캡슐</div><div class="item-price">77,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257575043" target="_blank" rel="noopener"><div class="item-name">악센다 루티너</div><div class="item-price">35,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257575041" target="_blank" rel="noopener"><div class="item-name">악센다 마호로사</div><div class="item-price">59,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257575070" target="_blank" rel="noopener"><div class="item-name">민타비 20</div><div class="item-price">79,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257575066" target="_blank" rel="noopener"><div class="item-name">민타비 논크림</div><div class="item-price">75,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257575064" target="_blank" rel="noopener"><div class="item-name">민타비 슈퍼부스터</div><div class="item-price">127,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257574989" target="_blank" rel="noopener"><div class="item-name">슈퍼젝션 디바이스 듀얼 버전</div><div class="item-price">2,300,000원</div></a>
-        <a class="item-row" href="https://www.pharme.com/shop/PM74896B0F/product/G257574987" target="_blank" rel="noopener"><div class="item-name">슈퍼젝션 크림</div><div class="item-price">99,000원</div></a>
-      </div>
-    </details>
-
-    <div class="sec-label">ABOUT &amp; MAP</div>
-    <div class="bio">
-      <p>별원장 · 온페리아 (ONFERIA)</p>
-      <ul>
-        <li>여드름 피부 임상 1만 건 돌파 · 온·오프라인 임상 2만 건 기반</li>
-        <li>퍼스트슈젝 교육이사 · 상위 0.1% 퍼스트슈젝 안양지점</li>
-        <li>슈퍼젝션 최다 임상보유 전문점 · 파메스테틱 전문점 파매니악</li>
-        <li>피부 구원 연합회 정회원 · 문제성 피부 에스테틱 창업 컨설턴트</li>
-        <li>2021 스킨멘탈리스트 최연소 최단기간 취득</li>
-      </ul>
-    </div>
-
-    <div style="height:10px;"></div>
-    <a class="link-card" href="https://map.naver.com/p/entry/place/1735662106" target="_blank" rel="noopener">
-      <div class="lc-main">
-        <span class="lc-title">네이버 지도 오시는 길</span>
-        <span class="lc-desc">평촌역 3번 출구 도보 5분 · 청용빌딩 10층 1002호</span>
-      </div>
-      <span class="lc-arrow">→</span>
-    </a>
-    <a class="link-card" href="https://blog.naver.com/onferia" target="_blank" rel="noopener">
-      <div class="lc-main">
-        <span class="lc-title">온페리아 공식 블로그</span>
-        <span class="lc-desc">피부 관리 칼럼 · 실제 후기 · 원장 이야기</span>
-      </div>
-      <span class="lc-arrow">→</span>
-    </a>
-
-    <div class="foot">
-      100% 예약제 · 2시간 무료 주차 (착한낙지 안양동안점 왼쪽 입구)<br />
-      오늘의 손길이, 내일의 피부 자신감이 됩니다 · © ONFERIA
-    </div>
-  </div>
+    <footer class="foot">@onferia_ceo · 평촌피부관리 온페리아</footer>
+  </main>
 </body>
 </html>
