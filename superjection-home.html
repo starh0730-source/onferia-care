@@ -123,6 +123,18 @@
       background: var(--gold-soft); color: var(--gold); text-decoration: none;
       font-weight: 700; font-size: 14px; margin-top: 8px; border: 1px solid rgba(157, 131, 89, 0.3);
     }
+    details {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 12px; padding: 12px 15px; margin-bottom: 8px;
+    }
+    summary {
+      font-weight: 700; font-size: 14px; color: var(--ink);
+      cursor: pointer; list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; float: right; color: var(--gold); font-weight: 700; }
+    details[open] summary::after { content: "−"; }
+    details p { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
 
     .cta-box { text-align: center; margin-top: 26px; }
     .btn-kakao {
@@ -272,6 +284,42 @@
         <li>열감, 붓기, 따가움, 가려움·발진, 진물 등이 <strong>48시간 이상 가라앉지 않거나 더 심해지면</strong> 즉시 사용을 멈추고 사진과 함께 카톡으로 알려 주세요. 증상이 심하면 피부과 진료를 받아 주세요.</li>
       </ul>
     </div>
+
+    <div class="sec-head">
+      <span class="sec-en">05</span>
+      <h2 class="sec-title">당일 ~ 7일차 회복 타임라인</h2>
+    </div>
+    <table class="tbl">
+      <tr><th>당일 (D-day)</th><td>가벼운 붉어짐·따가움·열감 가능 · <strong>카멘시트 15분 이내</strong> 진정, 메이크업·뜨거운 세안 쉬기</td></tr>
+      <tr><th>D+1 ~ D+2</th><td>건조·당김이 올라오기 쉬운 시기 · <strong>늙기싫다 조합 넉넉히</strong> + 자외선 차단제 꼼꼼히</td></tr>
+      <tr><th>D+3 ~ D+5</th><td>미세 각질·거칠어짐 가능 · <strong>절대 뜯거나 밀지 말고</strong> 보습만 충분히 채우기</td></tr>
+      <tr><th>D+7 ~ D+10</th><td>피부 컨디션 회복 확인 후 다음 회차 진행 (예민·회복 느린 피부는 10일 간격)</td></tr>
+    </table>
+
+    <div class="sec-head">
+      <span class="sec-en">FAQ</span>
+      <h2 class="sec-title">자주 묻는 질문</h2>
+    </div>
+    <details>
+      <summary>당일에 세안해도 되나요?</summary>
+      <p>케어 직후에는 액티브 크림·카멘시트로 마무리하고 그대로 흡수시켜 주세요. 다음 날 아침부터 약산성 클렌저와 미온수로 부드럽게 세안하시면 됩니다.</p>
+    </details>
+    <details>
+      <summary>남은 앰플은 어떻게 보관하나요?</summary>
+      <p>개봉한 앰플은 직사광선을 피해 서늘한 곳에 두고, 위생상 가급적 빠른 시일 내에 사용해 주세요. 변색이나 냄새 변화가 있으면 사용하지 마세요.</p>
+    </details>
+    <details>
+      <summary>다음 날 파데프리 해도 되나요?</summary>
+      <p>붉어짐·열감이 가라앉은 상태라면 다음 날 가볍게 파데프리·자외선 차단제 진행이 가능합니다. 아직 따갑거나 예민하면 하루 더 보습만 해 주세요.</p>
+    </details>
+    <details>
+      <summary>임신·수유 중이나 생리 기간에도 가능한가요?</summary>
+      <p>임신·수유 중이거나 컨디션이 많이 떨어진 시기에는 진행 전 꼭 먼저 상담해 주세요. 생리 기간에는 평소보다 민감할 수 있어 강도를 낮추는 걸 권장해요.</p>
+    </details>
+
+    <a class="video-btn" href="https://blog.naver.com/onferia/224330842112" target="_blank" rel="noopener">
+      📖 온페리아 슈퍼젝션 블로그 원문 보기
+    </a>
 
     <div class="cta-box">
       <a class="btn-kakao" href="https://pf.kakao.com/_cYUAxj/chat" target="_blank" rel="noopener">온페리아 카카오채널 1:1 문의하기</a>
