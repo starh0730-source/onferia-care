@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>온페리아 · 파데프리 사용 가이드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Hahmlet:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #F8F5EF;
+      --surface: #FFFDFA;
+      --surface-soft: #F1ECE2;
+      --ink: #1F2421;
+      --muted: #66635B;
+      --green: #1C3B31;
+      --green-soft: #E5ECE8;
+      --gold: #9D8359;
+      --gold-soft: #F4EFE4;
+      --line: rgba(31, 36, 33, 0.11);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.62;
+      word-break: keep-all;
+    }
+
+    .wrap {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 28px 17px calc(56px + env(safe-area-inset-bottom));
+    }
+
+    .top {
+      text-align: center;
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .logo {
+      font-family: "Bodoni Moda", serif;
+      font-size: 15px;
+      letter-spacing: 0.28em;
+      color: var(--green);
+      font-weight: 600;
+      margin-bottom: 11px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: "Hahmlet", serif;
+      font-size: 25px;
+      font-weight: 600;
+      margin: 0 0 7px;
+      letter-spacing: -0.02em;
+    }
+    .sub { font-size: 13.8px; color: var(--muted); margin: 0; }
+
+    .hero-img {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 13.8px;
+    }
+    .callout strong { color: var(--green); }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 26px 0 11px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-en {
+      font-family: "Bodoni Moda", serif;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .sec-title {
+      font-family: "Hahmlet", serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--green);
+      margin: 0 0 6px;
+    }
+    .card p, .card li { font-size: 13.8px; color: var(--ink); margin: 0; }
+    .card ul, .card ol { margin: 4px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      margin-bottom: 5px;
+    }
+    .badge.gold { background: var(--gold-soft); color: var(--gold); }
+
+    .ratio-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      margin-top: 8px;
+      font-size: 13.8px;
+    }
+    .ratio-box strong { color: var(--green); }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin-bottom: 8px;
+    }
+    summary {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      float: right;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    details[open] summary::after { content: "−"; }
+    details p {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .cta-box { text-align: center; margin-top: 26px; }
+    .btn-kakao {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 52px;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .cta-sub { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .home-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="logo">ONFERIA</div>
+      <div class="kicker">FOUNDATION-FREE GUIDE</div>
+      <h1>파데프리 사용 가이드</h1>
+      <p class="sub">온페리아 1:1 상담 기준 · 얇고 투명한 베이스 루틴</p>
+    </div>
+
+    <img class="hero-img" src="img/foundation_free.png" alt="파데프리 제품 라인업" />
+
+    <div class="callout">
+      <strong>핵심 원칙</strong> · 파데프리는 피부 톤과 윤기를 자연스럽게 살리는 방법이에요. 베이스는 <strong>최대한 얇게</strong> 펴고, 커버가 필요한 곳에만 <strong>쌀알만큼 톡톡</strong> 두드려 주세요.
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-en">01</span>
+      <h2 class="sec-title">제품 구분 한눈에 보기</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card" style="margin-bottom:0;">
+        <span class="badge gold">물광 · 촉촉함</span>
+        <p class="card-title">코티드밤 (Final Balm Coated)</p>
+        <p>볼이 당기고 푸석해 보일 때 촉촉한 윤기를 더해 줘요. 사용 전 뚜껑을 닫고 가볍게 흔들어 주세요.</p>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <span class="badge">커버 · 매끈함</span>
+        <p class="card-title">파이널밤 (Final Balm)</p>
+        <p>기미·모공·붉은기가 신경 쓰이는 부위를 가볍게 커버해요. 콧등이 번들거릴 때 얇게 사용하기 좋아요.</p>
+      </div>
+    </div>
+    <div class="card">
+      <ul>
+        <li><strong>비반콴트망카 로션</strong> · 크림 단계에서 얼굴 전체에 고르게 발라요.</li>
+        <li><strong>피니쉬로션 (선크림)</strong> · 기초 마지막에 자외선 차단과 톤 정돈을 해 줘요.</li>
+      </ul>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-en">02</span>
+      <h2 class="sec-title">기본 바르는 순서</h2>
+    </div>
+    <div class="card">
+      <p class="card-title">물광 베이스 + 가벼운 커버</p>
+      <ol>
+        <li>기초 보습 마지막에 <strong>망카로션</strong>을 얼굴 전체에 발라 주세요.</li>
+        <li><strong>피니쉬로션 (선크림)</strong>을 권장량만큼 골고루 펴 발라 주세요.</li>
+        <li><strong>코티드밤</strong>을 가볍게 흔든 뒤, 조금씩 나눠 얇게 펴 발라 주세요.</li>
+        <li>커버가 필요한 곳에만 <strong>파이널밤을 쌀알만큼</strong> 톡톡 얹어 주세요.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <p class="card-title">코는 번들거리고 볼만 건조할 때</p>
+      <p>2단계까지는 같아요. <strong>파이널밤으로 먼저 커버</strong>한 뒤, 코는 두고 <strong>볼·광대에만 코티드밤</strong>을 손끝으로 살짝 두드려 주세요.</p>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-en">03</span>
+      <h2 class="sec-title">손등에서 섞어 바르는 비율</h2>
+    </div>
+    <div class="card">
+      <p>깨끗한 손등에 아래 비율로 섞어 얇게 펴 바른 뒤 손이나 퍼프로 가볍게 두드려 주세요.</p>
+      <div class="ratio-box">
+        <span>자연스러운 기본 톤</span>
+        <strong>망카로션 2 : 피니쉬로션 1</strong>
+      </div>
+      <div class="ratio-box">
+        <span>조금 더 밝은 톤</span>
+        <strong>망카로션 1 : 피니쉬로션 1</strong>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-en">04</span>
+      <h2 class="sec-title">별원장 꿀팁 &amp; 오후 수정 화장</h2>
+    </div>
+    <div class="card">
+      <ul>
+        <li><strong>커버 부위만 콕</strong> · 주름이 잡히는 곳과 얼굴 외곽은 피하고, 광대 쪽 기미·모공·홍조 부위만 얇게 두드려 주세요.</li>
+        <li><strong>오후에 볼·입가가 당길 때</strong> · 깨끗한 손끝에 코티드밤을 아주 소량만 덜어 건조한 곳에 톡톡 두드려 주세요.</li>
+        <li><strong>콧등만 번들거릴 때</strong> · 콧등은 티슈로 유분만 살짝 걷어내고 볼에만 코티드밤을 올려 주세요.</li>
+      </ul>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-en">05</span>
+      <h2 class="sec-title">밀리거나 들뜰 때 체크</h2>
+    </div>
+    <div class="card">
+      <ul>
+        <li><strong>각질이 들뜬다면</strong> · 베이스를 더 올리기 전에 기초 보습부터 확인해 주세요.</li>
+        <li><strong>손으로 바를 때 밀린다면</strong> · 문지르지 말고 퍼프로 가볍게 눌러 주세요.</li>
+        <li><strong>두껍게 뭉친다면</strong> · 한 번에 바르는 양을 줄이고 필요한 곳에만 덧발라 주세요.</li>
+      </ul>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-en">FAQ</span>
+      <h2 class="sec-title">자주 묻는 질문</h2>
+    </div>
+    <details>
+      <summary>코티드밤은 왜 흔들어 쓰나요?</summary>
+      <p>두었을 때 수분층과 오일층이 나뉠 수 있어요. 뚜껑을 닫고 가볍게 흔들어 고르게 섞어 사용해 주세요.</p>
+    </details>
+    <details>
+      <summary>둘 다 꼭 써야 하나요?</summary>
+      <p>아니요. 지금 마무리가 마음에 드시면 하나만 쓰셔도 충분해요. 커버가 필요하면 파이널밤, 건조·물광이 필요하면 코티드밤을 더해 주세요.</p>
+    </details>
+    <details>
+      <summary>지성 피부도 코티드밤을 쓸 수 있나요?</summary>
+      <p>이마와 코는 피하고, 윤기를 원하는 볼이나 광대부터 소량으로 시작해 보세요.</p>
+    </details>
+    <details>
+      <summary>밤에 세안은 어떻게 하나요?</summary>
+      <p>피니쉬로션이나 밤을 사용한 날은 잠들기 전에 약산성 클렌저로 부드럽게 씻어내고 보습해 주세요.</p>
+    </details>
+
+    <div class="cta-box">
+      <a class="btn-kakao" href="https://pf.kakao.com/_cYUAxj/chat" target="_blank" rel="noopener">온페리아 카카오채널 1:1 문의하기</a>
+      <p class="cta-sub">잘 안 발릴 땐 양을 늘리지 말고, 사용 비율·도구를 카톡으로 알려 주세요.</p>
+      <a class="home-link" href="https://starh0730-source.github.io/onferia-care/view.html?p=hyunjung">← 현정님 맞춤 가이드로 돌아가기</a>
+    </div>
+  </div>
+</body>
+</html>
