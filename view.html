@@ -483,7 +483,7 @@
         moisture_ampoule: { name: "수분 앰플 / 에센스", dose: "적당량 레이어링", tip: "건조한 부위 위주로 부드럽게 펴 발라 충분히 흡수시킨 뒤 다음 단계로 넘어가 주세요." },
         mintavi_ampoule: { name: "민타비 앰플", dose: "이마 2방울 · 양 볼 각 2방울 · 턱 1방울", tip: "부위별 방울 수를 지켜 펴 바르고 손바닥으로 가볍게 밀착 흡수시켜 주세요. 사용 후 살짝 붉어짐이 있을 수 있으나, 따가움·열감이 심하면 바로 알려 주세요." },
         non_cemenzal_combo: { name: "논크림 + 세멘잘라이트 (1:1)", dose: "1:1 비율로 믹스해 사용", tip: "두 제품을 손등에서 1:1로 섞어 고르게 펴 발라 주세요. 살짝 붉어짐이 있을 수 있으니 피부 반응을 살피며 사용하시고, 가려움·오돌토돌함이 생기면 중단 후 사진과 함께 공유해 주세요.", img: "img/cemenzal_light.jpeg" },
-        foundation_free: { name: "파데프리 루틴", dose: "자외선 차단제 따로 권장량 후 · 얇게 톡톡", tip: "다른 제품과 섞으면 자외선 차단지수가 유지되기 어려우니 기초 마지막에 선크림을 먼저 발라 주세요. 코티드밤(물광)은 흔들어 얇게 펴고, 광대 쪽 기미·잡티·홍조에만 파이널밤(커버)을 쌀알만큼 톡톡 두드려요. 들뜨면 양을 늘리지 말고 기초 보습부터 확인하고, 밀릴 땐 문지르지 말고 퍼프로 눌러 주세요. (오후에 볼·입가가 당기면 코티드밤 소량만 톡톡)", img: "img/foundation_free.png" }
+        foundation_free: { name: "파데프리 루틴", dose: "피니쉬로션 (선크림) 권장량 후 · 얇게 톡톡", tip: "기초 마지막에 피니쉬로션 (선크림)을 먼저 발라 주세요. 코티드밤(물광)은 흔들어 얇게 펴고, 광대 쪽 기미·잡티·홍조에만 파이널밤(커버)을 쌀알만큼 톡톡 두드려요. 들뜨면 양을 늘리지 말고 기초 보습부터 확인하고, 밀릴 땐 문지르지 말고 퍼프로 눌러 주세요. (오후에 볼·입가가 당기면 코티드밤 소량만 톡톡)", img: "img/foundation_free.png", link: { label: "파데프리 사용가이드 자세히 보기 →", url: "https://app.notion.com/p/3fc0005318f9816db75ec030590cc39b" } }
       };
 
       // 짧은 주소(?p=...) 전용 프리셋 (사진·민감 개인정보 절대 미포함)
@@ -569,6 +569,9 @@
         const hasImg = !!p.img;
         const el = document.createElement("div");
         el.className = "step-card" + (hasImg ? " has-img" : "");
+        const linkHtml = p.link
+          ? `<div style="margin-top:8px;"><a href="${p.link.url}" target="_blank" rel="noopener" style="display:inline-block;font-size:12.5px;font-weight:700;color:#1C3B31;background:#E5ECE8;padding:5px 11px;border-radius:999px;text-decoration:none;">${p.link.label}</a></div>`
+          : "";
         el.innerHTML = `
           <div class="step-num">0${idx + 1}</div>
           <div>
@@ -578,6 +581,7 @@
             </div>
             <div class="step-dose">${p.dose}</div>
             <p class="step-tip">${p.tip}</p>
+            ${linkHtml}
           </div>
           ${hasImg ? `<img class="step-thumb" src="${p.img}" alt="${p.name}" loading="lazy" />` : ""}
         `;
