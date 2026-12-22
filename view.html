@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>온페리아 · 맞춤 홈케어 가이드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Hahmlet:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #F8F5EF;
+      --surface: #FFFDFA;
+      --surface-soft: #F1ECE2;
+      --ink: #1F2421;
+      --muted: #66635B;
+      --green: #1C3B31;
+      --green-soft: #E5ECE8;
+      --gold: #9D8359;
+      --gold-soft: #F4EFE4;
+      --warn: #A34A36;
+      --warn-soft: #F9EAE5;
+      --line: rgba(31, 36, 33, 0.11);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 28px 18px calc(52px + env(safe-area-inset-bottom));
+    }
+
+    .top {
+      text-align: center;
+      padding-bottom: 22px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .logo {
+      font-family: "Bodoni Moda", serif;
+      font-size: 15px;
+      letter-spacing: 0.28em;
+      color: var(--green);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: "Hahmlet", serif;
+      font-size: 25px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .date-tag {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--gold);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+    }
+    .callout-title {
+      font-family: "Hahmlet", serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--green);
+      margin: 0 0 4px;
+    }
+    .callout-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 26px;
+    }
+    .summary-table th, .summary-table td {
+      padding: 13px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      font-size: 13.8px;
+    }
+    .summary-table tr:last-child th,
+    .summary-table tr:last-child td { border-bottom: none; }
+    .summary-table th {
+      width: 88px;
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 26px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-en {
+      font-family: "Bodoni Moda", serif;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .sec-title {
+      font-family: "Hahmlet", serif;
+      font-size: 19px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .step-num {
+      font-family: "Bodoni Moda", serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+    .step-name {
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .step-dose {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .step-tip {
+      font-size: 13.8px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .hold-box {
+      background: var(--warn-soft);
+      border: 1px solid rgba(163, 74, 54, 0.25);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 22px 0;
+    }
+    .hold-title {
+      font-family: "Hahmlet", serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--warn);
+      margin: 0 0 6px;
+    }
+    .hold-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .remember {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 22px 0;
+    }
+    .remember h3 {
+      font-family: "Hahmlet", serif;
+      font-size: 16px;
+      margin: 0 0 9px;
+      color: var(--green);
+    }
+    .remember ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.8px;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cta-box {
+      text-align: center;
+      margin-top: 28px;
+    }
+    .btn-kakao {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 52px;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .cta-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .home-link {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="logo">ONFERIA</div>
+      <div class="kicker">PERSONAL HOMECARE GUIDE</div>
+      <h1 id="title-name">맞춤 홈케어 가이드</h1>
+      <p class="sub">온페리아 1:1 상담 기준 · 별원장 처방 루틴</p>
+      <div class="date-tag" id="date-tag"></div>
+    </div>
+
+    <div class="callout">
+      <p class="callout-title" id="headline-text">지금은 피부가 편안해지는 것부터 챙겨주세요</p>
+      <p class="callout-desc" id="note-text" style="display:none;"></p>
+    </div>
+
+    <table class="summary-table">
+      <tr>
+        <th>☀️ 아침</th>
+        <td id="sum-day">-</td>
+      </tr>
+      <tr>
+        <th>🌙 저녁</th>
+        <td id="sum-night">-</td>
+      </tr>
+    </table>
+
+    <div id="day-section">
+      <div class="sec-head">
+        <span class="sec-en">DAY</span>
+        <h2 class="sec-title">아침 루틴</h2>
+      </div>
+      <div id="day-steps"></div>
+    </div>
+
+    <div id="night-section">
+      <div class="sec-head">
+        <span class="sec-en">NIGHT</span>
+        <h2 class="sec-title">저녁 루틴</h2>
+      </div>
+      <div id="night-steps"></div>
+    </div>
+
+    <div id="hold-section" class="hold-box" style="display:none;">
+      <p class="hold-title" id="hold-title">잠시 보류해 주세요</p>
+      <p class="hold-desc" id="hold-desc"></p>
+    </div>
+
+    <div class="remember">
+      <h3>이 세 가지만 기억해 주세요</h3>
+      <ul>
+        <li><strong>미온수 + 가벼운 손</strong> · 오래 문지르거나 세게 두드리지 마세요.</li>
+        <li><strong>세안 후 바로 보습</strong> · 물방울만 톡톡 제거한 뒤 다음 단계로 넘어가세요.</li>
+        <li><strong>불편한 반응은 바로 공유</strong> · 따가움·가려움·붉어짐이 생기면 참지 말고 어떤 단계에서 생겼는지 온페리아에 알려 주세요.</li>
+      </ul>
+    </div>
+
+    <div class="cta-box">
+      <a class="btn-kakao" href="https://pf.kakao.com/_cYUAxj/chat" target="_blank" rel="noopener">온페리아 카카오채널 1:1 문의하기</a>
+      <p class="cta-sub">카카오채널 1:1 채팅으로 연결됩니다.</p>
+      <a class="home-link" href="https://starh0730-source.github.io/onferia/">온페리아 브랜드 홈 보기 →</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PRODUCTS = {
+        water: { name: "미온수 물세안", dose: "손에 물 받아 가볍게 끼얹기", tip: "문지르지 말고 부드러운 타월로 물방울만 톡톡 제거한 뒤 바로 기초를 시작해 주세요." },
+        lotion_polish: { name: "로션폴리싱", dose: "100원 동전 크기 · 약 20~30초", tip: "마른 손·마른 얼굴에 롤링한 뒤 손에 물을 묻혀 꼭 유화 단계를 거쳐 헹궈 주세요." },
+        gel_polish: { name: "겔폴리싱", dose: "50원 동전 크기 · 주 2~3회", tip: "물과 섞어 손에서 거품을 충분히 낸 뒤 부드럽게 롤링하세요. 매일 이중세안 단계는 아니에요." },
+        gel_starter: { name: "겔스타터", dose: "거품 용기 1펌프", tip: "클렌저가 아니므로 씻어내지 않고 마른 얼굴에 펴 발라 손바닥으로 밀착 흡수시켜 주세요." },
+        eh1: { name: "EH1 모이스처 에센셜", dose: "양 볼 3방울 · 이마 2방울", tip: "흡수시킨 뒤 건조한 부위는 소량씩 한 번 더 덧발라 주세요." },
+        green_baxin: { name: "그린박신", dose: "콩알 크기", tip: "세게 두드리거나 비비지 말고 얼굴에 얇게 펴 발라 손바닥으로 가볍게 감싸 주세요." },
+        manca_capsule: { name: "망카캡슐", dose: "2알 으깨서 사용", tip: "깨끗한 손에 덜어 으깬 뒤 얼굴 전체에 펴 바르고 가볍게 감싸 흡수시켜 주세요." },
+        viban_lotion: { name: "비반콴트망카 로션", dose: "손가락 한 마디 정도", tip: "얼굴 전체에 고르게 펴 바른 뒤 손바닥으로 부드럽게 밀착해 마무리해 주세요." },
+        cemenzal_light: { name: "세멘잘라이트", dose: "손가락 한 마디 정도", tip: "부드럽게 펴 발라 충분히 흡수시켜 주세요. 세멘잘 크림과는 다른 제품이에요." },
+        aging_combo: { name: "늙기싫다 조합 (1:1)", dose: "세멘잘라이트 + 비반콴트망카 1:1", tip: "아침·저녁 마지막 보습 단계에 1:1로 섞거나 순서대로 발라 주세요. 속건조는 소량씩 2~3회 레이어링." },
+        superjection_cream: { name: "슈퍼젝션 크림", dose: "안내받은 소량", tip: "피부 컨디션에 따라 사용 빈도와 조합이 달라지니 변경 전 꼭 먼저 문의해 주세요." },
+        sunscreen: { name: "자외선 차단제", dose: "아침 기초 마지막 단계", tip: "사용 중인 자외선 차단제의 권장량에 맞춰 고르게 펴 발라 주세요." },
+        final_balm: { name: "파이널밤 / 코티드밤", dose: "소량 얇게 도포", tip: "피부 표현과 보호 단계에 맞춰 손등에서 양을 조절해 얇게 펴 발라 주세요." },
+        cement_sheet: { name: "세멘시트", dose: "피부 컨디션 맞춤 시간", tip: "안내받은 부착 시간과 순서를 지키고 따가움·열감이 심하면 바로 제거 후 알려 주세요." },
+        pore_pack: { name: "모공팩", dose: "주 1~2회 (피부별 조절)", tip: "예민/건조 부위는 피하거나 시간을 줄여서 사용해 주세요." },
+        glow_pack: { name: "물광팩", dose: "권장 빈도 맞춤 사용", tip: "세안 후 고르게 펴 바르고 충분히 흡수·정리해 주세요." },
+        routiner: { name: "루티너", dose: "상담 안내 비율·빈도 준수", tip: "임의로 양·빈도를 늘리지 말고 피부 반응을 보면서 단계적으로 조절해요." }
+      };
+
+      function decodePayload(str) {
+        const b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+        const padded = b64 + "===".slice((b64.length + 3) % 4);
+        const bin = atob(padded);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+      }
+
+      const fallback = {
+        n: "",
+        h: "지금은 피부가 편안해지는 것부터 챙겨주세요",
+        d: ["water", "gel_starter", "green_baxin", "viban_lotion", "sunscreen"],
+        g: ["lotion_polish", "gel_starter", "manca_capsule", "viban_lotion"],
+        ho: [],
+        hr: "",
+        m: "피부 상태와 계절에 따라 사용량과 빈도는 언제든 조절할 수 있어요.",
+        dt: ""
+      };
+
+      let data = fallback;
+      const dParam = new URLSearchParams(window.location.search).get("d");
+      if (dParam) {
+        try { data = decodePayload(dParam); } catch { data = fallback; }
+      }
+
+      const name = (data.n || "").trim();
+      document.title = name ? `온페리아 · ${name} 맞춤 홈케어` : "온페리아 · 맞춤 홈케어 가이드";
+      document.getElementById("title-name").textContent = name ? `${name} 맞춤 홈케어` : "맞춤 홈케어 가이드";
+      document.getElementById("headline-text").textContent = data.h || fallback.h;
+      if (data.dt) document.getElementById("date-tag").textContent = `안내일 ${data.dt}`;
+      if (data.m) {
+        const noteEl = document.getElementById("note-text");
+        noteEl.textContent = data.m;
+        noteEl.style.display = "block";
+      }
+
+      const dayList = (data.d || []).filter((id) => PRODUCTS[id]);
+      const nightList = (data.g || []).filter((id) => PRODUCTS[id]);
+
+      document.getElementById("sum-day").textContent = dayList.map((id) => PRODUCTS[id].name).join(" → ") || "별도 안내";
+      document.getElementById("sum-night").textContent = nightList.map((id) => PRODUCTS[id].name).join(" → ") || "별도 안내";
+
+      function renderSteps(containerId, sectionId, ids) {
+        if (ids.length === 0) {
+          document.getElementById(sectionId).style.display = "none";
+          return;
+        }
+        const box = document.getElementById(containerId);
+        ids.forEach((id, i) => {
+          const p = PRODUCTS[id];
+          const el = document.createElement("div");
+          el.className = "step-card";
+          el.innerHTML = `
+            <div class="step-num">0${i + 1}</div>
+            <div>
+              <div class="step-name">${p.name}</div>
+              <div class="step-dose">${p.dose}</div>
+              <p class="step-tip">${p.tip}</p>
+            </div>
+          `;
+          box.appendChild(el);
+        });
+      }
+      renderSteps("day-steps", "day-section", dayList);
+      renderSteps("night-steps", "night-section", nightList);
+
+      const holds = (data.ho || []).filter((id) => PRODUCTS[id]);
+      if (holds.length > 0) {
+        document.getElementById("hold-section").style.display = "block";
+        document.getElementById("hold-title").textContent = `잠시 보류 제품 · ${holds.map((id) => PRODUCTS[id].name).join(", ")}`;
+        document.getElementById("hold-desc").textContent = data.hr || "사용 비율과 빈도를 따로 안내받기 전에는 임의로 시작하지 말아 주세요.";
+      }
+    })();
+  </script>
+</body>
+</html>
