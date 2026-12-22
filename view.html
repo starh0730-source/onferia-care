@@ -444,12 +444,13 @@
 
     <div class="tracker-card">
       <div class="tr-head">
-        <h3 class="tr-title">나의 7일 루틴 체크</h3>
-        <span class="tr-count" id="tr-count">0 / 14</span>
+        <h3 class="tr-title">나의 한 달(30일) 루틴 체크</h3>
+        <span class="tr-count" id="tr-count">0 / 60</span>
       </div>
       <div class="prog-track"><div class="prog-fill" id="tr-fill" style="width:0%"></div></div>
+      <div id="wk-tabs" style="display:flex;gap:6px;margin:12px 0 10px;flex-wrap:wrap;"></div>
       <div class="days-grid" id="days-grid"></div>
-      <p class="tr-hint">아침(AM)·저녁(PM)을 눌러 체크하세요. 이 휴대폰에만 조용히 저장돼요.</p>
+      <p class="tr-hint">주차를 선택하고 아침(AM)·저녁(PM)을 눌러 체크하세요. 이 휴대폰에 한 달 동안 자동 저장돼요.</p>
     </div>
 
     <div class="cta-box">
@@ -611,22 +612,57 @@
         document.getElementById("hold-desc").textContent = data.hr || "사용 비율과 빈도를 따로 안내받기 전에는 임의로 시작하지 말아 주세요.";
       }
 
-      // 7일 루틴 체크박스 (기기 로컬 저장)
-      const storeKey = "onferia_7d_" + (pKey || (name || "default"));
+      // 한 달(30일) 루틴 체크박스 (주차 탭 + 기기 로컬 저장)
+      const storeKey = "onferia_30d_" + (pKey || (name || "default"));
       let checks = {};
       try { checks = JSON.parse(localStorage.getItem(storeKey) || "{}"); } catch { checks = {}; }
+      // 기존 7일 체크 데이터 자동 승계
+      try {
+        const old7 = JSON.parse(localStorage.getItem("onferia_7d_" + (pKey || (name || "default"))) || "{}");
+        Object.keys(old7).forEach((k) => { if (old7[k] && checks[k] === undefined) checks[k] = true; });
+      } catch {}
       const grid = document.getElementById("days-grid");
+      const wkTabs = document.getElementById("wk-tabs");
+      const weeks = [
+        { label: "1주차 (1~7일)", start: 1, end: 7 },
+        { label: "2주차 (8~14일)", start: 8, end: 14 },
+        { label: "3주차 (15~21일)", start: 15, end: 21 },
+        { label: "4주차 (22~30일)", start: 22, end: 30 }
+      ];
+      let curWk = 0;
       function renderTracker() {
+        // Total 30-day progress
+        let totalCnt = 0;
+        for (let d = 1; d <= 30; d++) {
+          if (checks[`${d}_AM`]) totalCnt++;
+          if (checks[`${d}_PM`]) totalCnt++;
+        }
+        document.getElementById("tr-count").textContent = `${totalCnt} / 60`;
+        document.getElementById("tr-fill").style.width = `${Math.round((totalCnt / 60) * 100)}%`;
+
+        // Week tabs
+        wkTabs.innerHTML = "";
+        weeks.forEach((w, idx) => {
+          const tb = document.createElement("button");
+          tb.type = "button";
+          tb.textContent = w.label;
+          tb.style.cssText = idx === curWk
+            ? "padding:6px 11px;border-radius:999px;border:1px solid #1C3B31;background:#1C3B31;color:#fff;font-size:12px;font-weight:700;cursor:pointer;"
+            : "padding:6px 11px;border-radius:999px;border:1px solid rgba(31,36,33,0.16);background:#FFFDFA;color:#5E5C56;font-size:12px;font-weight:600;cursor:pointer;";
+          tb.addEventListener("click", () => { curWk = idx; renderTracker(); });
+          wkTabs.appendChild(tb);
+        });
+
+        // Selected week days grid
         grid.innerHTML = "";
-        let cnt = 0;
-        for (let day = 1; day <= 7; day++) {
+        const w = weeks[curWk];
+        for (let day = w.start; day <= w.end; day++) {
           const col = document.createElement("div");
           col.className = "day-col";
           col.innerHTML = `<div class="day-lbl">${day}일</div>`;
           ["AM", "PM"].forEach((slot) => {
             const k = `${day}_${slot}`;
             const on = !!checks[k];
-            if (on) cnt++;
             const b = document.createElement("button");
             b.type = "button";
             b.className = "chk-pill" + (on ? " on" : "");
@@ -640,8 +676,6 @@
           });
           grid.appendChild(col);
         }
-        document.getElementById("tr-count").textContent = `${cnt} / 14`;
-        document.getElementById("tr-fill").style.width = `${Math.round((cnt / 14) * 100)}%`;
       }
       renderTracker();
     })();
