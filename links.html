@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>온페리아 · 공식 안내 &amp; 가이드 허브</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Hahmlet:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #F8F5EF;
+      --surface: #FFFDFA;
+      --soft: #F1ECE2;
+      --ink: #1F2421;
+      --muted: #66635B;
+      --green: #1C3B31;
+      --green-soft: #E5ECE8;
+      --gold: #9D8359;
+      --gold-soft: #F4EFE4;
+      --line: rgba(31, 36, 33, 0.11);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px; line-height: 1.55; word-break: keep-all;
+    }
+    .wrap {
+      max-width: 520px; margin: 0 auto;
+      padding: 40px 18px calc(56px + env(safe-area-inset-bottom));
+    }
+    .top { text-align: center; margin-bottom: 28px; }
+    .logo {
+      font-family: "Bodoni Moda", serif; font-size: 20px;
+      letter-spacing: 0.3em; color: var(--green); font-weight: 600; margin-bottom: 8px;
+    }
+    .title {
+      font-family: "Hahmlet", serif; font-size: 22px; font-weight: 600; margin: 0 0 6px;
+    }
+    .sub { font-size: 13.5px; color: var(--muted); margin: 0; }
+
+    .sec-label {
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em;
+      color: var(--gold); margin: 22px 4px 9px;
+    }
+    .link-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 15px; padding: 15px 17px; margin-bottom: 9px;
+      text-decoration: none; color: var(--ink);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .link-card:active { transform: scale(0.985); }
+    .link-card.primary {
+      background: var(--green); border-color: var(--green); color: #fff;
+    }
+    .lc-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .lc-title { font-weight: 700; font-size: 15px; }
+    .lc-desc { font-size: 12.6px; color: var(--muted); }
+    .link-card.primary .lc-desc { color: rgba(255, 255, 255, 0.8); }
+    .lc-arrow { font-size: 16px; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+    .link-card.primary .lc-arrow { color: #E4D4B5; }
+
+    .foot {
+      text-align: center; margin-top: 28px; font-size: 12px; color: var(--muted); line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="logo">ONFERIA</div>
+      <h1 class="title">온페리아 안내 허브</h1>
+      <p class="sub">경기 안양 평촌역 · 문제성 피부 전문 프라이빗 에스테틱</p>
+    </div>
+
+    <div class="sec-label">BOOKING &amp; BRAND</div>
+    <a class="link-card primary" href="https://pf.kakao.com/_cYUAxj/chat" target="_blank" rel="noopener">
+      <div class="lc-main">
+        <span class="lc-title">카카오채널 1:1 상담 · 문의</span>
+        <span class="lc-desc">피부 고민 · 예약 변경 · 홈케어 질문 바로 연결</span>
+      </div>
+      <span class="lc-arrow">→</span>
+    </a>
+    <a class="link-card" href="https://starh0730-source.github.io/onferia/" target="_blank" rel="noopener">
+      <div class="lc-main">
+        <span class="lc-title">온페리아 브랜드 홈</span>
+        <span class="lc-desc">진단 원칙 · 임상 기록 · 별원장 소개</span>
+      </div>
+      <span class="lc-arrow">→</span>
+    </a>
+    <a class="link-card" href="https://starh0730-source.github.io/onferia-guide/" target="_blank" rel="noopener">
+      <div class="lc-main">
+        <span class="lc-title">예약 확정 &amp; 첫 방문 안내</span>
+        <span class="lc-desc">소요 시간 · 변경/노쇼 규정 · 무료 주차 안내</span>
+      </div>
+      <span class="lc-arrow">→</span>
+    </a>
+    <a class="link-card" href="https://form.naver.com/response/GlxfMDd8j5" target="_blank" rel="noopener">
+      <div class="lc-main">
+        <span class="lc-title">방문 전 사전 상담 설문</span>
+        <span class="lc-desc">네이버폼으로 1분 만에 작성하기</span>
+      </div>
+      <span class="lc-arrow">→</span>
+    </a>
+
+    <div class="sec-label">HOMECARE GUIDES</div>
+    <a class="link-card" href="https://starh0730-source.github.io/onferia-care/foundation-free.html" target="_blank" rel="noopener">
+      <div class="lc-main">
+        <span class="lc-title">파데프리 사용 가이드</span>
+        <span class="lc-desc">코티드밤 · 파이널밤 · 망카로션 · 피니쉬로션</span>
+      </div>
+      <span class="lc-arrow">→</span>
+    </a>
+    <a class="link-card" href="https://starh0730-source.github.io/onferia-care/superjection-home.html" target="_blank" rel="noopener">
+      <div class="lc-main">
+        <span class="lc-title">슈젝홈 홈케어 가이드</span>
+        <span class="lc-desc">강도·횟수 · 진행 순서 · 주의사항 · 회복 타임라인</span>
+      </div>
+      <span class="lc-arrow">→</span>
+    </a>
+
+    <div class="sec-label">MAP &amp; CHANNEL</div>
+    <a class="link-card" href="https://map.naver.com/p/entry/place/1735662106" target="_blank" rel="noopener">
+      <div class="lc-main">
+        <span class="lc-title">네이버 지도 오시는 길</span>
+        <span class="lc-desc">평촌역 3번 출구 도보 5분 · 청용빌딩 10층 1002호</span>
+      </div>
+      <span class="lc-arrow">→</span>
+    </a>
+    <a class="link-card" href="https://blog.naver.com/onferia" target="_blank" rel="noopener">
+      <div class="lc-main">
+        <span class="lc-title">온페리아 공식 블로그</span>
+        <span class="lc-desc">피부 관리 칼럼 · 실제 후기 · 원장 이야기</span>
+      </div>
+      <span class="lc-arrow">→</span>
+    </a>
+
+    <div class="foot">
+      100% 예약제 · 2시간 무료 주차 (착한낙지 안양동안점 왼쪽 입구)<br />
+      © ONFERIA · 별원장
+    </div>
+  </div>
+</body>
+</html>
