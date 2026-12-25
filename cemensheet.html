@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>온페리아 · 세멘시트 사용 가이드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Hahmlet:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #F8F5EF;
+      --surface: #FFFDFA;
+      --surface-soft: #F1ECE2;
+      --ink: #1F2421;
+      --muted: #66635B;
+      --green: #1C3B31;
+      --green-soft: #E5ECE8;
+      --gold: #9D8359;
+      --gold-soft: #F4EFE4;
+      --warn-bg: #FAF2EE;
+      --warn-line: #B66A52;
+      --line: rgba(31, 36, 33, 0.11);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.62;
+      word-break: keep-all;
+    }
+
+    .wrap {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 28px 17px calc(56px + env(safe-area-inset-bottom));
+    }
+
+    .top {
+      text-align: center;
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .logo {
+      font-family: "Bodoni Moda", serif;
+      font-size: 15px;
+      letter-spacing: 0.28em;
+      color: var(--green);
+      font-weight: 600;
+      margin-bottom: 11px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: "Hahmlet", serif;
+      font-size: 25px;
+      font-weight: 600;
+      margin: 0 0 7px;
+      letter-spacing: -0.02em;
+    }
+    .sub { font-size: 13.8px; color: var(--muted); margin: 0; }
+
+    .hero-img {
+      width: 100%;
+      border-radius: 16px;
+      display: block;
+      margin-bottom: 18px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--green);
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 20px;
+      font-size: 14.3px;
+    }
+    .callout ul { margin: 8px 0 0; padding-left: 18px; }
+    .callout li { margin: 3px 0; }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      margin: 26px 0 11px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-en {
+      font-family: "Bodoni Moda", serif;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .sec-title {
+      font-family: "Hahmlet", serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 16px;
+      margin-bottom: 11px;
+    }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--green);
+    }
+    .card p { margin: 0 0 8px; font-size: 14.2px; }
+    .card p:last-child { margin-bottom: 0; }
+    .card ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+    .card li { margin: 4px 0; }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+
+    .video-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 48px;
+      background: var(--surface-soft);
+      color: var(--green);
+      text-decoration: none;
+      border: 1px solid rgba(28, 59, 49, 0.22);
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .warn-box {
+      background: var(--warn-bg);
+      border: 1px solid rgba(182, 106, 82, 0.28);
+      border-left: 3px solid var(--warn-line);
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+    .warn-title { font-weight: 700; color: #7C3D2A; margin: 0 0 6px; }
+    .warn-box ul { margin: 0; padding-left: 18px; }
+    .warn-box li { margin: 4px 0; }
+
+    .inner-img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      margin-top: 10px;
+      border: 1px solid var(--line);
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 13px 15px;
+      margin-bottom: 9px;
+    }
+    summary {
+      font-size: 14.3px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      float: right;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    details[open] summary::after { content: "−"; }
+    details p, details ul {
+      margin: 9px 0 0;
+      font-size: 13.8px;
+      color: var(--muted);
+    }
+    details ul { padding-left: 18px; }
+    details li { margin: 4px 0; }
+
+    .cta-box { text-align: center; margin-top: 26px; }
+    .btn-kakao {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 52px;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .cta-sub { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .home-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="logo">ONFERIA</div>
+      <div class="kicker">CEMENSHEET GUIDE</div>
+      <h1>세멘시트 사용 가이드</h1>
+      <p class="sub">자극 없이 모공 속 노폐물을 비우는 컨디셔닝 케어시트</p>
+    </div>
+
+    <div class="callout">
+      <strong>사용 전 먼저 확인하세요</strong>
+      <ul>
+        <li><strong>주 1회 사용</strong> (임산부·예민 피부 사용 가능)</li>
+        <li>슈젝홈 하기 전 <strong>10~20분</strong> 적용 (보통 15분)</li>
+        <li>뜯기 전에 파우치를 <strong>충분히 주물주물</strong> 섞어서 개봉해 주세요</li>
+      </ul>
+    </div>
+
+    <img class="hero-img" src="img/cemensheet/attachment-guide.jpg" alt="세멘시트 부착 순서 01 코·얼굴 중앙, 02 턱·입 주변, 03 이마·미간" />
+
+    <div class="sec-head">
+      <span class="sec-en">STEP</span>
+      <h2 class="sec-title">사용 순서</h2>
+    </div>
+
+    <div class="card">
+      <span class="step-badge">01 · 준비</span>
+      <p class="card-title">꼼꼼하게 세안하고 용액 먼저 묻히기</p>
+      <p>세안 후 세멘시트 한 조각으로 <strong>토너 바르듯 얼굴에 용액을 한 번씩</strong> 묻혀 주세요. 처음엔 살짝 낯설 수 있는데 2~3번 해 보시면 금방 손에 익어요.</p>
+    </div>
+
+    <div class="card">
+      <span class="step-badge">02 · 밀착</span>
+      <p class="card-title">코 → 턱 → 이마 순서로 붙이기</p>
+      <p>위 부착 그림의 <strong>01 → 02 → 03</strong> 순서대로 들뜸 없이 피부에 착 밀착해 주세요. 귀 뒤에 남는 삼각형 조각은 미리 잘라 맨 마지막에 관자놀이에 붙여 두시면 좋아요.</p>
+      <p>안내받은 시간(보통 15분, 10~20분 범위)만큼 두고 떼어내세요.</p>
+    </div>
+
+    <div class="card">
+      <span class="step-badge">03 · 세척</span>
+      <p class="card-title">미온수로 미끌거림 없을 때까지 헹구기</p>
+      <p><strong>미끌거림이 남지 않을 때까지</strong> 미온수로 끼얹듯 부드럽게 씻어내 주세요. 세멘시트만 단독으로 하신 날은 재생크림을 <strong>평소보다 1.5배 듬뿍</strong> 올려 마무리하시면 됩니다.</p>
+      <p>슈퍼젝션 홈을 이어서 하는 날은 <strong>세멘시트 세척 → 슈퍼젝션 홈 → 재생크림 듬뿍 (카멘시트 20분 추가 추천)</strong> 순서로 진행하세요.</p>
+    </div>
+
+    <div class="card">
+      <span class="step-badge">04 · 다음 날</span>
+      <p class="card-title">자외선 차단 · 수분 공급 신경 쓰기</p>
+      <p>다음 날은 평소보다 <strong>자외선 차단과 수분 공급</strong>에 조금 더 신경 써 주세요.</p>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-en">VIDEO</span>
+      <h2 class="sec-title">영상으로 따라 해 보기</h2>
+    </div>
+    <div class="card">
+      <p>시트 여는 법부터 얼굴에 밀착하는 순서까지 짧은 영상으로 한 번에 볼 수 있어요.</p>
+      <a class="video-btn" href="https://youtube.com/shorts/XT58Nu9BOKg?si=OYR8tl7WflyBBFo2" target="_blank" rel="noopener">▶ 세멘시트 사용 영상 보기 (YouTube Shorts)</a>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-en">MORE</span>
+      <h2 class="sec-title">궁금한 점 더 보기</h2>
+    </div>
+
+    <details>
+      <summary>실제 시트 구성과 밀착 모습</summary>
+      <p>파우치를 충분히 주무른 뒤 꺼내면 얇고 촉촉한 시트가 들어 있어요. 부위별로 나뉘어 있어 코·턱·이마에 들뜨지 않게 붙이기 편합니다.</p>
+      <img class="inner-img" src="img/cemensheet/sheet-kit.jpg" alt="세멘시트 실제 시트 구성" loading="lazy" />
+    </details>
+
+    <details>
+      <summary>시트에 노랗게 묻어 나오는 건 뭔가요?</summary>
+      <p>과각질이나 모공 속 피지 같은 노폐물이 정화되면서 시트에 묻어 나올 수 있어요. 반대로 눈에 보이는 묻어남이 없어도 잘못 쓰신 게 아니니 걱정하지 마시고, 양이나 색만 보고 시간을 더 늘리지는 마세요.</p>
+    </details>
+
+    <details>
+      <summary>일반 각질제거·마스크팩이랑 뭐가 다른가요?</summary>
+      <p>장벽이 약한 피부는 산(acid)이나 때처럼 밀리는 고마쥬 각질제거가 오히려 건조하고 예민해지기 쉬워요. 세멘시트는 억지로 깎아내는 대신 자극 없이 모공 속 노폐물과 각화 주기를 정돈해 주는 컨디셔닝 시트입니다.</p>
+    </details>
+
+    <details>
+      <summary>주요 성분 한눈에 보기</summary>
+      <ul>
+        <li><strong>보르피린</strong> · 프랑스 세더마사 정품. 피지 케어 후 모공을 탄탄하게 잡아 줘요</li>
+        <li><strong>레스베라트롤 · 측백나무잎 추출물</strong> · 항산화, 모공 수렴, 멜라닌 억제</li>
+        <li><strong>알부틴 · 초피나무열매 추출물</strong> · 미백·항균 및 외부 자극 보호</li>
+        <li><strong>버지니아 풍년화 추출물</strong> · 유해균 억제 및 피부 진정</li>
+        <li><strong>소듐 라일로일사코시네이트</strong> · 피지와 블랙헤드·각질을 부드럽게 흡착</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>이런 피부에 특히 잘 맞아요</summary>
+      <ul>
+        <li>외부 자극으로 거칠어지거나 푸석한 피부</li>
+        <li>피지·모공·블랙헤드·화이트헤드가 고민인 피부</li>
+        <li>수분과 영양 흡수가 잘 안 느껴지는 피부</li>
+      </ul>
+    </details>
+
+    <div class="warn-box">
+      <p class="warn-title">꼭 지켜 주세요</p>
+      <ul>
+        <li>시트에 묻어남이 없어도 괜찮아요. 더 오래 붙여 두지 마세요.</li>
+        <li>열감·염증·가려움·따가움이 올라와 있을 땐 먼저 상태를 확인하고 사용하세요.</li>
+        <li>사용 후엔 미끌거림이 안 남게 미온수로 꼼꼼하게 헹궈 주세요.</li>
+      </ul>
+    </div>
+
+    <div class="cta-box">
+      <a class="btn-kakao" href="https://pf.kakao.com/_cYUAxj/chat" target="_blank" rel="noopener">온페리아 카카오채널 1:1 문의하기</a>
+      <p class="cta-sub">궁금한 부분은 편하게 카톡으로 남겨 주세요.</p>
+      <a class="home-link" href="https://starh0730-source.github.io/onferia/">← 온페리아 브랜드 홈</a>
+    </div>
+  </div>
+</body>
+</html>
